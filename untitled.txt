@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06030a">
+<title>GPCy • Premium Robux Store</title>
+<style>
+:root{
+  --bg:#050209;--panel:rgba(16,10,28,.84);--panel2:rgba(28,16,48,.92);
+  --line:rgba(168,85,247,.34);--purple:#a855f7;--pink:#ec4899;--cyan:#38bdf8;
+  --text:#f9f4ff;--muted:#b9a7cf;--green:#4ade80;--amber:#fbbf24;--danger:#f87171;
+  --glow:rgba(168,85,247,.36);
+}
+body[data-theme="crimson"]{
+  --bg:#090205;--panel:rgba(26,10,16,.86);--panel2:rgba(48,14,26,.94);
+  --line:rgba(244,63,94,.4);--purple:#e11d48;--pink:#fb7185;--cyan:#f97316;
+  --glow:rgba(244,63,94,.4);
+}
+body[data-theme="cyber"]{
+  --bg:#03070d;--panel:rgba(9,20,34,.86);--panel2:rgba(14,34,56,.94);
+  --line:rgba(56,189,248,.38);--purple:#0284c7;--pink:#22d3ee;--cyan:#a855f7;
+  --glow:rgba(56,189,248,.38);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;color:var(--text);min-height:100vh;overflow-x:hidden;
+  font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background:
+    radial-gradient(circle at 10% 0%,var(--glow) 0,transparent 42%),
+    radial-gradient(circle at 92% 14%,rgba(236,72,153,.24) 0,transparent 36%),
+    radial-gradient(circle at 50% 100%,rgba(56,189,248,.16) 0,transparent 44%),
+    var(--bg);
+}
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0}
+.wrap{max-width:1160px;margin:auto;padding:18px;position:relative;z-index:1}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 22px;flex-wrap:wrap}
+.brand-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{
+  font-weight:900;letter-spacing:1.6px;font-size:30px;
+  text-shadow:0 0 28px var(--glow),0 2px 0 rgba(0,0,0,.65);
+}
+.brand span{background:linear-gradient(90deg,#fff,var(--pink),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.settings-btn{
+  border:1px solid var(--line);border-radius:99px;padding:7px 14px;
+  background:rgba(255,255,255,.07);color:#fff;font-size:12px;font-weight:800;
+  cursor:pointer;transition:.2s transform,.2s border-color,.2s background;
+}
+.settings-btn:hover{border-color:var(--pink);background:rgba(255,255,255,.14);transform:translateY(-1px)}
+
+.top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:#e9d5ff;font-size:11px;font-weight:800;letter-spacing:.9px;background:rgba(255,255,255,.04);backdrop-filter:blur(8px)}
+.nav-btn{
+  border:1px solid var(--purple);border-radius:99px;padding:8px 14px;background:rgba(168,85,247,.16);
+  color:#fff;font-size:12px;font-weight:800;cursor:pointer;backdrop-filter:blur(8px);
+  transition:.2s transform,.2s background,.2s box-shadow;
+}
+.nav-btn:hover{background:var(--purple);transform:translateY(-1px);box-shadow:0 8px 24px var(--glow)}
+.nav-btn.active{border-color:var(--green);background:rgba(74,222,128,.16);color:var(--green)}
+.nav-btn.locked{opacity:.85;border-color:#6b5b7b;background:rgba(255,255,255,.05);color:#cbbbd9}
+.nav-btn.vouch-pill{border-color:var(--amber);background:rgba(251,191,36,.12);color:var(--amber)}
+
+.hero-wrap{position:relative;border-radius:28px;padding:2px;overflow:hidden;box-shadow:0 28px 80px rgba(0,0,0,.65)}
+.hero-wrap::before{
+  content:"";position:absolute;inset:-60%;
+  background:conic-gradient(from 0deg,transparent 0 215deg,var(--purple) 260deg,var(--pink) 310deg,var(--cyan) 345deg,transparent 360deg);
+  animation:spin 6s linear infinite;
+}
+.hero{position:relative;z-index:1;border-radius:26px;padding:32px;background:linear-gradient(135deg,var(--panel2),#0d0717 65%,var(--panel))}
+.eyebrow{color:#e9d5ff;text-transform:uppercase;letter-spacing:2.4px;font-size:11px;font-weight:900}
+.hero h1{
+  font-size:clamp(30px,6.2vw,52px);line-height:1.05;margin:10px 0;
+  background:linear-gradient(90deg,#fff,#f5d0fe,var(--pink),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero p{color:#dcd0ea;max-width:680px;margin:0}
+.stats-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:20px}
+.stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px 14px}
+.stat .num{font-size:20px;font-weight:900;color:#fff}.stat .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 14px;flex-wrap:wrap}
+.section-title{margin:0;font-size:22px;letter-spacing:.3px}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap}
+.filter-btn{
+  border:1px solid var(--line);background:rgba(255,255,255,.04);color:#e9d5ff;
+  border-radius:99px;padding:6px 13px;font-size:12px;font-weight:800;cursor:pointer;transition:.18s;
+}
+.filter-btn.active,.filter-btn:hover{background:linear-gradient(90deg,var(--purple),var(--pink));color:#fff;border-color:transparent}
+.vouch-badge{font-size:12px;font-weight:800;color:var(--amber);background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35);padding:6px 12px;border-radius:99px}
+.success-badge{font-size:12px;font-weight:800;color:var(--green);background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.35);padding:6px 12px;border-radius:99px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+body[data-layout="compact"] .grid{grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
+body[data-layout="compact"] .item{padding:14px;border-radius:16px}
+body[data-layout="showcase"] .grid{grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+body[data-layout="showcase"] .item{padding:26px;border-radius:26px}
+
+.item{
+  background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:22px;padding:20px;position:relative;overflow:hidden;backdrop-filter:blur(10px);
+  transition:.25s transform,.25s border-color,.25s box-shadow;animation:fadeUp .45s ease-out both;
+}
+.item::before{
+  content:"";position:absolute;inset:0;left:-120%;width:60%;
+  background:linear-gradient(110deg,transparent,rgba(255,255,255,.1),transparent);
+  transition:.6s left;pointer-events:none;
+}
+.item:hover::before{left:140%}
+.item:hover{transform:translateY(-6px) scale(1.015);border-color:var(--pink);box-shadow:0 20px 44px var(--glow)}
+.item.hidden{display:none}
+.item.hot{border-color:rgba(56,189,248,.52)}
+.pkg-pill{
+  display:inline-block;font-size:10px;font-weight:900;letter-spacing:.9px;text-transform:uppercase;
+  color:#7dd3fc;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.4);
+  padding:2px 8px;border-radius:99px;margin-bottom:8px;
+}
+.item h3{margin:0;font-size:17px;color:#f3e8ff}.qty{font-size:26px;font-weight:900;margin:6px 0 0}
+.price{font-size:22px;font-weight:900;color:#e9d5ff}.old{color:#9585a8;text-decoration:line-through;font-size:12.5px;margin-left:6px}
+.small{color:var(--muted);font-size:12px}
+
+.btn{
+  border:0;border-radius:13px;padding:12px 16px;background:linear-gradient(90deg,var(--purple),var(--pink));
+  color:#fff;font-weight:800;cursor:pointer;width:100%;margin-top:14px;
+  transition:.2s transform,.2s filter,.2s box-shadow;text-decoration:none;display:inline-block;text-align:center;
+}
+.btn:hover{filter:brightness(1.12);transform:translateY(-1px);box-shadow:0 10px 24px var(--glow)}
+.btn:active{transform:scale(.97)}
+.btn.secondary{background:#2d1d42;border:1px solid var(--line);box-shadow:none}
+.btn.agree{background:linear-gradient(90deg,#16a34a,#22c55e);color:#041209}
+.btn.decline{background:linear-gradient(90deg,#dc2626,#f87171);color:#fff}
+.btn.mail{background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff}
+.btn.copy-user{background:linear-gradient(90deg,#0284c7,#38bdf8);color:#04131c}
+.btn.sm{padding:9px 14px;font-size:12px;margin-top:0;width:auto}
+
+.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:24px;
+  padding:22px;margin-top:20px;box-shadow:0 18px 46px rgba(0,0,0,.42);
+  animation:fadeUp .5s ease-out both;backdrop-filter:blur(12px);
+}
+.redeem-bar{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.redeem-bar input{flex:1;min-width:190px;margin:0}
+
+.trade-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:14px}
+.trade-card{border:1px solid rgba(74,222,128,.34);background:linear-gradient(155deg,#10221a,#0c1512);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px;animation:popIn .28s ease-out}
+.trade-card .t-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:900;color:#bbf7d0}
+.t-pill{font-size:10px;background:rgba(74,222,128,.18);color:var(--green);border:1px solid rgba(74,222,128,.4);padding:2px 8px;border-radius:99px}
+
+.vouch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;margin-top:14px}
+.vouch-slot{border:1px solid rgba(251,191,36,.28);background:linear-gradient(155deg,#181028,#100a1c);border-radius:14px;padding:12px;text-align:center}
+.vouch-slot .slot-label{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--amber);font-weight:800}
+.blurred-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;font-weight:900;color:#fef08a;margin:8px 0 4px;letter-spacing:1.2px;filter:blur(8px);user-select:none;pointer-events:none;transition:.3s filter}
+.vouch-slot.unlocked .blurred-code{filter:none;user-select:text;color:var(--green)}
+.lock-tag{font-size:10px;color:#cbbbd9;font-weight:700}
+.vouch-slot.unlocked .lock-tag{color:var(--green)}
+
+.gcash-box{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.38);border-radius:14px;padding:14px;margin-top:12px}
+.gcash{font-size:24px;font-weight:900;color:#bae6fd;letter-spacing:1px}
+.copy-mini{border:1px solid rgba(56,189,248,.5);background:rgba(56,189,248,.16);color:#e0f2fe;border-radius:10px;padding:8px 14px;font-size:12px;font-weight:800;cursor:pointer}
+.anti-scam{margin-top:12px;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.35);border-radius:12px;padding:12px;color:#fee2e2;font-size:13px;font-weight:700}
+
+.steps{color:#d7c8e5;padding-left:20px;margin:10px 0 0}.steps li{margin:6px 0}
+.field{display:block;margin:12px 0 6px;color:#e9ddf5;font-weight:700;font-size:13px}
+input[type="text"],input[type="email"],input[type="password"],input[type="file"],select{
+  width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:#0c0716;color:#fff;font:inherit;outline:none;
+}
+input:focus,select:focus{border-color:var(--purple);box-shadow:0 0 0 3px var(--glow)}
+
+.roblox-card{display:none;align-items:center;gap:12px;margin-top:10px;padding:12px;border-radius:14px;background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.42)}
+.roblox-card.show{display:flex;animation:popIn .24s ease-out}
+.roblox-avatar{width:56px;height:56px;border-radius:12px;object-fit:cover;border:2px solid var(--purple);background:#09050f;flex-shrink:0}
+.roblox-meta{min-width:0;flex:1}
+.roblox-name{font-weight:900;font-size:15px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.roblox-link{color:#7dd3fc;font-size:12px;font-weight:700;text-decoration:none}
+
+.check-wrap{display:flex;align-items:flex-start;gap:10px;margin:14px 0;background:rgba(255,255,255,.05);border:1px solid var(--line);padding:12px;border-radius:12px;font-size:13px;color:#e2d5f0}
+.check-wrap input{margin-top:3px;width:16px;height:16px;accent-color:var(--purple)}
+.actions{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}.actions button,.actions a{flex:1;margin-top:0}
+.warning{font-size:12px;color:#cbbbd9}.ok{color:var(--green);font-size:13px;font-weight:700;margin-top:10px}.err{color:var(--danger);font-size:13px;font-weight:700;margin-top:10px}
+.footer{color:#9485a7;text-align:center;padding:30px 0;font-size:12px}
+
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:30}
+.modal.show{display:flex;animation:fadeIn .2s ease-out}
+.dialog{
+  width:min(100%,520px);background:#150d23;border:1px solid var(--line);border-radius:24px;padding:22px;
+  box-shadow:0 28px 95px rgba(0,0,0,.78);max-height:92vh;overflow-y:auto;animation:popIn .26s cubic-bezier(.18,.89,.32,1.28);
+}
+.dialog h2{margin:0 0 8px}
+.preview-img{width:100%;max-height:180px;object-fit:cover;border-radius:12px;border:1px solid var(--line);margin-top:8px;display:none}
+.agreement-card{border:1px solid var(--line);background:#0f081b;border-radius:15px;padding:14px;margin-top:10px}
+.agreement-card.approved-box{border-color:var(--cyan);background:rgba(56,189,248,.08)}
+.agreement-card img{width:100%;max-height:150px;object-fit:cover;border-radius:10px;margin-top:8px;border:1px solid var(--line)}
+.username-reveal{background:#09050f;border:1px dashed var(--cyan);border-radius:10px;padding:10px 12px;margin:8px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px;font-weight:900;color:#bae6fd;text-align:center}
+.status-pill{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;margin-left:6px}
+.st-pending{background:rgba(251,191,36,.16);color:var(--amber)}
+.st-agreed{background:rgba(56,189,248,.18);color:var(--cyan)}
+
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:#1b1130;border:1px solid var(--purple);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.28s ease;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{from{opacity:0;transform:scale(.88) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@media(max-width:550px){.wrap{padding:14px}.hero{padding:22px}.top{align-items:flex-start}}
+</style>
+</head>
+<body data-theme="obsidian" data-layout="grid">
+<canvas id="particles"></canvas>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand-group">
+      <div class="brand">GP<span>Cy</span></div>
+      <button class="settings-btn" type="button" onclick="openSettingsModal()">Settings</button>
+    </div>
+    <div class="top-right">
+      <div class="tag">ROBUX DISCOUNT STORE</div>
+      <button class="nav-btn vouch-pill" onclick="scrollToEl('successSection')">Successful Trades: <span id="successCountTop">0</span></button>
+      <button class="nav-btn" id="loginBtn" onclick="openLoginModal()">Log in with Email</button>
+      <button class="nav-btn locked" id="agreementBtn" onclick="openAgreementsModal()">Agreement in Buyer Payment</button>
+    </div>
+  </header>
+
+  <div class="hero-wrap">
+    <section class="hero">
+      <div class="eyebrow">GPCy Storefront • Max 25K Cap</div>
+      <h1>Fast, Verified Robux Deals at Discounted Prices</h1>
+      <p>Sign in with your email, type your Roblox username for instant profile preview, copy our GCash number, and upload your receipt screenshot for anti-scam protection.</p>
+      <div class="stats-strip">
+        <div class="stat"><div class="num">12</div><div class="lbl">Robux Tiers</div></div>
+        <div class="stat"><div class="num">25K</div><div class="lbl">Max Cap</div></div>
+        <div class="stat"><div class="num">10</div><div class="lbl">Blurred Vouches</div></div>
+        <div class="stat"><div class="num" id="heroSuccessStat">0</div><div class="lbl">Verified Trades</div></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="section-head">
+    <h2 class="section-title">Robux Price List (Under 30K)</h2>
+    <div class="filter-row">
+      <button class="filter-btn active" type="button" onclick="filterPackages('all',this)">All (12)</button>
+      <button class="filter-btn" type="button" onclick="filterPackages('bulk',this)">Bulk (10K–25K)</button>
+      <button class="filter-btn" type="button" onclick="filterPackages('promo',this)">Promo (80–5K)</button>
+    </div>
+  </div>
+
+  <div class="grid" id="productsGrid">
+    <article class="item hot" data-cat="bulk"><span class="pkg-pill">Max Tier</span><h3>25K ROBUX</h3><div class="qty">25,000</div><div class="price">₱1,000 <span class="old">₱12,000</span></div><div class="small">New Year promo price</div><button class="btn" type="button" onclick="choose('25,000 ROBUX',1000)">Buy Now</button></article>
+    <article class="item hot" data-cat="bulk"><span class="pkg-pill">Bulk Tier</span><h3>20K ROBUX</h3><div class="qty">20,000</div><div class="price">₱880 <span class="old">₱9,600</span></div><div class="small">Bulk discount</div><button class="btn" type="button" onclick="choose('20,000 ROBUX',880)">Buy Now</button></article>
+    <article class="item" data-cat="bulk"><h3>15K ROBUX</h3><div class="qty">15,000</div><div class="price">₱740 <span class="old">₱7,200</span></div><div class="small">Fast bulk delivery</div><button class="btn" type="button" onclick="choose('15,000 ROBUX',740)">Buy Now</button></article>
+    <article class="item" data-cat="bulk"><h3>10K ROBUX</h3><div class="qty">10,000</div><div class="price">₱650 <span class="old">₱4,800</span></div><div class="small">Bulk starter pack</div><button class="btn" type="button" onclick="choose('10,000 ROBUX',650)">Buy Now</button></article>
+    <article class="item" data-cat="promo"><h3>5K ROBUX</h3><div class="qty">5,000</div><div class="price">₱490 <span class="old">₱2,400</span></div><div class="small">Promo price</div><button class="btn" type="button" onclick="choose('5,000 ROBUX',490)">Buy Now</button></article>
+    <article class="item" data-cat="promo"><h3>2.5K ROBUX</h3><div class="qty">2,500</div><div class="price">₱380 <span class="old">₱1,200</span></div><div class="small">Promo price</div><button class="btn" type="button" onclick="choose('2,500 ROBUX',380)">Buy Now</button></article>
+    <article class="item" data-cat="promo"><h3>1.7K ROBUX</h3><div class="qty">1,700</div><div class="price">₱320 <span class="old">₱850</span></div><div class="small">Promo price</div><button class="btn" type="button" onclick="choose('1,700 ROBUX',320)">Buy Now</button></article>
+    <article class="item" data-cat="promo"><h3>1K ROBUX</h3><div class="qty">1,000</div><div class="price">₱280 <span class="old">₱520</span></div><div class="small">Promo price</div><button class="btn" type="button" onclick="choose('1,000 ROBUX',280)">Buy Now</button></article>
+    <article class="item" data-cat="promo"><h3>500 ROBUX</h3><div class="qty">500</div><div class="price">₱250</div><div class="small">Promo price</div><button class="btn" type="button" onclick="choose('500 ROBUX',250)">Buy Now</button></article>
+    <article class="item" data-cat="promo"><h3>350 ROBUX</h3><div class="qty">350</div><div class="price">₱160</div><div class="small">Promo price</div><button class="btn" type="button" onclick="choose('350 ROBUX',160)">Buy Now</button></article>
+    <article class="item" data-cat="promo"><h3>260 ROBUX</h3><div class="qty">260</div><div class="price">₱150</div><div class="small">Promo price</div><button class="btn" type="button" onclick="choose('260 ROBUX',150)">Buy Now</button></article>
+    <article class="item" data-cat="promo"><h3>80 ROBUX</h3><div class="qty">80</div><div class="price">₱75</div><div class="small">Entry promo</div><button class="btn" type="button" onclick="choose('80 ROBUX',75)">Buy Now</button></article>
+  </div>
+
+  <section class="panel" id="successSection">
+    <div class="section-head" style="margin:0">
+      <h2 class="section-title">Successful Trades (Auto-Vouch)</h2>
+      <span class="success-badge">Completed: <span id="successCount">0</span></span>
+    </div>
+    <p class="small" style="margin:6px 0 0">Completed orders appear here automatically after the owner approves the agreement and copies the buyer's Roblox username.</p>
+    <div class="trade-grid" id="successGrid"></div>
+  </section>
+
+  <section class="panel" id="vouchSection">
+    <div class="section-head" style="margin:0">
+      <h2 class="section-title">Vouch Code Vault (10 Locked Slots)</h2>
+      <span class="vouch-badge">Redeemed: <span id="vouchCount">0</span> / 10</span>
+    </div>
+    <p class="small" style="margin:6px 0 0">All 10 vouch codes are blurred until redeemed. Enter your verified trade code below to unlock a slot.</p>
+    <div class="redeem-bar">
+      <input id="redeemCodeInput" type="text" placeholder="Enter your vouch code to unlock...">
+      <button class="btn sm" type="button" onclick="redeemVouchCode()">Redeem Code</button>
+    </div>
+    <div id="redeemStatus" class="warning"></div>
+    <div class="vouch-grid" id="vouchGrid"></div>
+  </section>
+
+  <section class="panel">
+    <h2 style="margin-top:0">Payment & Anti-Scam Rules</h2>
+    <div class="gcash-box">
+      <div>
+        <div class="small" style="color:#bae6fd">GCash Payment Number</div>
+        <div class="gcash">0991 520 0262</div>
+      </div>
+      <button class="copy-mini" type="button" onclick="copyNumber()">Copy GCash Number</button>
+    </div>
+    <div class="anti-scam">
+      Important: Always take a clear picture or screenshot of your GCash receipt (showing the reference number) for anti-scam verification.
+    </div>
+    <ol class="steps">
+      <li>Log in with your email address first.</li>
+      <li>Click <strong>Buy Now</strong> — the GCash number copies automatically.</li>
+      <li>Type your Roblox username — your profile preview loads automatically.</li>
+      <li>Attach your receipt picture and submit your order for owner review.</li>
+    </ol>
+  </section>
+
+  <div class="footer">GPCy • Independent seller page • Never enter your Roblox password, cookie, or verification code.</div>
+</div>
+
+<!-- Welcome Auto Pop-Up Modal -->
+<div class="modal" id="welcomeModal" role="dialog" aria-modal="true">
+  <div class="dialog" style="text-align:center">
+    <div class="eyebrow">Welcome to GPCy</div>
+    <h2 style="font-size:26px;margin-top:6px">Robux Discount Store</h2>
+    <p class="warning" style="font-size:14px">New Year promo is live! Log in with your email, copy GCash <strong>0991 520 0262</strong>, and keep a receipt picture for anti-scam safety.</p>
+    <button class="btn" type="button" onclick="closeModal('welcomeModal')">Enter Store</button>
+  </div>
+</div>
+
+<!-- Auto Order Submitted Pop-Up Modal -->
+<div class="modal" id="submittedModal" role="dialog" aria-modal="true">
+  <div class="dialog" style="text-align:center">
+    <div class="eyebrow" style="color:var(--green)">Order Sent</div>
+    <h2 style="font-size:24px;margin-top:6px">Thank you for your ordering!</h2>
+    <p id="submittedDetails" style="color:#e9d5ff;font-size:14px">
+      Thank you for your ordering! Might be wait for asking owner to verify and approve your payment.
+    </p>
+    <button class="btn" type="button" onclick="closeModal('submittedModal')">Done</button>
+  </div>
+</div>
+
+<!-- Settings Modal -->
+<div class="modal" id="settingsModal" role="dialog" aria-modal="true">
+  <div class="dialog">
+    <h2>Store Settings</h2>
+    <label class="field" for="layoutSelect">Card Layout</label>
+    <select id="layoutSelect" onchange="applySettings()">
+      <option value="grid">Standard Grid</option>
+      <option value="compact">Compact Mobile Grid</option>
+      <option value="showcase">Wide Showcase</option>
+    </select>
+    <label class="field" for="themeSelect">Color Theme</label>
+    <select id="themeSelect" onchange="applySettings()">
+      <option value="obsidian">Obsidian Neon</option>
+      <option value="crimson">Crimson Pulse</option>
+      <option value="cyber">Cyber Cyan</option>
+    </select>
+    <label class="check-wrap">
+      <input type="checkbox" id="welcomeToggle" onchange="applySettings()">
+      <span>Show Welcome pop-up on visit</span>
+    </label>
+    <div class="actions">
+      <button class="btn secondary" type="button" onclick="openModal('welcomeModal')">Preview Welcome Pop-Up</button>
+      <button class="btn" type="button" onclick="closeModal('settingsModal')">Save & Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Login Modal -->
+<div class="modal" id="loginModal" role="dialog" aria-modal="true">
+  <div class="dialog">
+    <h2>Log in with Email</h2>
+    <p class="warning">Enter your email address to continue.</p>
+    <label class="field" for="loginEmailInput">Email Address</label>
+    <input id="loginEmailInput" type="email" autocomplete="email" placeholder="you@example.com">
+    <div class="actions">
+      <button class="btn secondary" type="button" onclick="closeModal('loginModal')">Cancel</button>
+      <button class="btn" type="button" onclick="submitEmailLogin()">Sign In</button>
+    </div>
+    <button class="btn secondary" id="logoutBtn" type="button" style="display:none;margin-top:8px" onclick="logoutEmail()">Log Out</button>
+    <p id="loginMsg" class="warning"></p>
+  </div>
+</div>
+
+<!-- Owner Anti-Open Code Modal -->
+<div class="modal" id="ownerVerifyModal" role="dialog" aria-modal="true">
+  <div class="dialog">
+    <h2>Owner Anti-Open Lock</h2>
+    <p class="warning">Enter your private access code to unlock <strong>Agreement in Buyer Payment</strong>.</p>
+    <label class="field" for="verifyCodeInput">Access Code</label>
+    <input id="verifyCodeInput" type="password" autocomplete="off" placeholder="Enter anti-open code">
+    <div class="actions">
+      <button class="btn secondary" type="button" onclick="closeModal('ownerVerifyModal')">Cancel</button>
+      <button class="btn" type="button" onclick="verifyOwnerCode()">Unlock</button>
+    </div>
+    <p id="verifyMsg" class="err"></p>
+  </div>
+</div>
+
+<!-- Buy Modal -->
+<div class="modal" id="buyModal" role="dialog" aria-modal="true">
+  <div class="dialog">
+    <h2>Order ROBUX</h2>
+    <p id="summary" style="color:#e9d5ff;margin-top:0"></p>
+    <div class="gcash-box" style="margin-top:6px;padding:10px 12px">
+      <div><div class="small" style="color:#bae6fd">Send GCash Payment To</div><div style="font-size:19px;font-weight:900;color:#e0f2fe">0991 520 0262</div></div>
+      <button class="copy-mini" type="button" onclick="copyNumber()">Copy</button>
+    </div>
+    <div class="anti-scam" style="margin-top:10px;padding:10px 12px;font-size:12px">Please attach a clear photo/screenshot of your GCash receipt — anti-scam policy.</div>
+    <label class="field" for="username">Roblox Username (Auto-Detects Profile)</label>
+    <input id="username" type="text" maxlength="20" autocomplete="off" placeholder="Start typing your Roblox username..." oninput="scheduleRobloxLookup()">
+    <div id="lookupMsg" class="small" style="margin-top:4px"></div>
+    <div id="robloxCard" class="roblox-card">
+      <img id="robloxAvatar" class="roblox-avatar" src="" alt="Roblox avatar">
+      <div class="roblox-meta">
+        <div id="robloxDisplay" class="roblox-name"></div>
+        <div id="robloxHandle" class="small"></div>
+        <a id="robloxProfileLink" class="roblox-link" href="#" target="_blank" rel="noopener">View Roblox Profile ↗</a>
+      </div>
+    </div>
+    <label class="field" for="receiptFile">GCash Receipt Picture (Anti-Scam)</label>
+    <input id="receiptFile" type="file" accept="image/*" onchange="previewReceipt(event)">
+    <img id="receiptPreview" class="preview-img" alt="Receipt preview">
+    <label class="check-wrap">
+      <input type="checkbox" id="agreeCheck">
+      <span>I agree to the GPCy payment rules and confirm I have a valid picture of my GCash receipt.</span>
+    </label>
+    <div class="actions">
+      <button class="btn secondary" type="button" onclick="closeModal('buyModal')">Cancel</button>
+      <button class="btn" type="button" onclick="confirmPurchase()">Submit Order</button>
+    </div>
+    <p id="buyStatus" class="warning"></p>
+  </div>
+</div>
+
+<!-- Agreement in Buyer Payment Modal -->
+<div class="modal" id="agreementModal" role="dialog" aria-modal="true">
+  <div class="dialog">
+    <h2>Agreement in Buyer Payment</h2>
+    <div id="agreementGate" class="err">Restricted: Only the authorized owner account with the anti-open code can view buyer agreements.</div>
+    <div id="declineNoticeBox" style="display:none;margin-top:10px"></div>
+    <div id="agreementList"></div>
+    <div class="actions" style="margin-top:14px"><button class="btn secondary" type="button" onclick="closeModal('agreementModal')">Close</button></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const OWNER_AGREEMENT_EMAIL = 'resultanelmacasoco@gmail.com';
+const ANTI_OPEN_CODE = '$73&#83;#8;28$-';
+const GCASH_NUMBER = '09915200262';
+const VOUCH_SLOTS = ['GPCY-V1X9','GPCY-V2K4','GPCY-V3M7','GPCY-V4Q2','GPCY-V5R8','GPCY-V6T1','GPCY-V7W5','GPCY-V8N3','GPCY-V9P6','GPCY-V10Z'];
+
+let currentUserEmail = (localStorage.getItem('gpcy_session_email') || '').trim().toLowerCase();
+let ownerCodeVerified = sessionStorage.getItem('gpcy_owner_verified') === '1';
+let selectedPackage = '', selectedPrice = 0, currentReceiptDataUrl = '', verifiedRobloxUrl = '', lookupTimer = null;
+
+(function initParticles(){
+  const c=document.getElementById('particles'),ctx=c.getContext('2d');
+  let w,h,dots=[];
+  function resize(){w=c.width=innerWidth;h=c.height=innerHeight;}
+  resize();addEventListener('resize',resize);
+  for(let i=0;i<40;i++) dots.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.9+.6,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,c:['#a855f7','#ec4899','#38bdf8'][i%3]});
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    dots.forEach(d=>{d.x+=d.vx;d.y+=d.vy;if(d.x<0||d.x>w)d.vx*=-1;if(d.y<0||d.y>h)d.vy*=-1;ctx.globalAlpha=.45;ctx.fillStyle=d.c;ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,Math.PI*2);ctx.fill();});
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+function filterPackages(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#productsGrid .item').forEach(card=>{
+    card.classList.toggle('hidden',cat!=='all'&&card.dataset.cat!==cat);
+  });
+}
+
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>t.classList.remove('show'),2800);}
+function scrollToEl(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function openModal(id){document.getElementById(id).classList.add('show');}
+function closeModal(id){document.getElementById(id).classList.remove('show');}
+function loadJson(k,f){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(f));}catch{return f;}}
+function saveJson(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch{return false;}}
+function getUnlockedVouches(){return loadJson('gpcy_unlocked_vouches',[]);}
+function getSuccessTrades(){return loadJson('gpcy_success_trades',[]);}
+function getAgreements(){return loadJson('gpcy_buyer_agreements',[]);}
+function canViewAgreements(){return currentUserEmail===OWNER_AGREEMENT_EMAIL.toLowerCase()&&ownerCodeVerified;}
+
+function openSettingsModal(){
+  document.getElementById('layoutSelect').value=localStorage.getItem('gpcy_layout')||'grid';
+  document.getElementById('themeSelect').value=localStorage.getItem('gpcy_theme')||'obsidian';
+  document.getElementById('welcomeToggle').checked=(localStorage.getItem('gpcy_welcome_enabled')||'1')==='1';
+  openModal('settingsModal');
+}
+function applySettings(){
+  const layout=document.getElementById('layoutSelect').value,theme=document.getElementById('themeSelect').value,welcome=document.getElementById('welcomeToggle').checked?'1':'0';
+  document.body.setAttribute('data-layout',layout);document.body.setAttribute('data-theme',theme);
+  localStorage.setItem('gpcy_layout',layout);localStorage.setItem('gpcy_theme',theme);localStorage.setItem('gpcy_welcome_enabled',welcome);
+}
+function initSettings(){
+  const layout=localStorage.getItem('gpcy_layout')||'grid',theme=localStorage.getItem('gpcy_theme')||'obsidian',welcome=(localStorage.getItem('gpcy_welcome_enabled')||'1')==='1';
+  document.body.setAttribute('data-layout',layout);document.body.setAttribute('data-theme',theme);
+  if(welcome&&!sessionStorage.getItem('gpcy_welcome_shown')){sessionStorage.setItem('gpcy_welcome_shown','1');setTimeout(()=>openModal('welcomeModal'),260);}
+}
+
+function buildDeclineMessage(order){
+  return [`Hello @${order.username},`,``,`Thank you for ordering from GPCy Robux Discount Store.`,``,`We regret to inform you that your order (${order.id}) for ${order.packageName} (PHP ${order.pricePhp.toLocaleString('en-PH')}) has been DECLINED because the payment we received was incomplete or did not match the exact required amount for the selected package.`,``,`Your payment has been queued/processed for return/refund to the original GCash account used during the transaction. Please allow a short period for the refund to reflect in your GCash balance.`,``,`If you still wish to complete your Robux purchase, please submit a new order on GPCy Store with the exact package amount and attach a clear, unedited screenshot of your GCash receipt showing the complete reference number, date, and amount sent.`,``,`Thank you for your understanding and patience.`,``,`— GPCy Store Management`].join('\n');
+}
+
+function renderSuccessTrades(){
+  const list=getSuccessTrades();
+  document.getElementById('successCount').textContent=list.length;
+  document.getElementById('successCountTop').textContent=list.length;
+  document.getElementById('heroSuccessStat').textContent=list.length;
+  const grid=document.getElementById('successGrid');
+  if(!list.length){grid.innerHTML='<div class="small">No completed trades yet. Approved & copied orders will appear here automatically.</div>';return;}
+  grid.innerHTML=list.map(t=>`<div class="trade-card"><div class="t-top"><span>@${t.username}</span><span class="t-pill">SUCCESS</span></div><div class="small">${t.packageName} — ₱${t.pricePhp.toLocaleString('en-PH')}</div><div class="small">${t.completedAt}</div></div>`).join('');
+}
+
+function renderVouchGrid(){
+  const unlocked=getUnlockedVouches();
+  document.getElementById('vouchCount').textContent=unlocked.length;
+  document.getElementById('vouchGrid').innerHTML=VOUCH_SLOTS.map((code,idx)=>{
+    const isOpen=unlocked.includes(code);
+    return `<div class="vouch-slot ${isOpen?'unlocked':''}"><div class="slot-label">Vouch Slot #${idx+1}</div><div class="blurred-code">${isOpen?code:'XXXX-XXXX'}</div><div class="lock-tag">${isOpen?'Redeemed ✓':'Blurred • Locked'}</div></div>`;
+  }).join('');
+}
+
+function redeemVouchCode(){
+  const input=document.getElementById('redeemCodeInput'),status=document.getElementById('redeemStatus'),code=input.value.trim().toUpperCase();
+  if(!code){status.className='err';status.textContent='Please enter a vouch code first.';return;}
+  if(!VOUCH_SLOTS.includes(code)){status.className='err';status.textContent='Invalid vouch code.';return;}
+  const unlocked=getUnlockedVouches();
+  if(unlocked.includes(code)){status.className='err';status.textContent='This vouch code has already been redeemed.';return;}
+  unlocked.push(code);saveJson('gpcy_unlocked_vouches',unlocked);input.value='';
+  status.className='ok';status.textContent=`Success! Vouch code ${code} unlocked.`;renderVouchGrid();showToast('Vouch code unlocked!');
+}
+
+function refreshHeader(){
+  const loginBtn=document.getElementById('loginBtn'),agrBtn=document.getElementById('agreementBtn');
+  if(currentUserEmail){loginBtn.textContent=`Signed in: ${currentUserEmail}`;loginBtn.classList.add('active');}
+  else{loginBtn.textContent='Log in with Email';loginBtn.classList.remove('active');}
+  if(canViewAgreements()){agrBtn.classList.remove('locked');agrBtn.classList.add('active');agrBtn.textContent='Agreement in Buyer Payment (Unlocked)';}
+  else{agrBtn.classList.remove('active');agrBtn.classList.add('locked');agrBtn.textContent='Agreement in Buyer Payment';}
+}
+
+function openLoginModal(){document.getElementById('loginEmailInput').value=currentUserEmail;document.getElementById('loginMsg').textContent='';document.getElementById('logoutBtn').style.display=currentUserEmail?'block':'none';openModal('loginModal');}
+function submitEmailLogin(){
+  const email=document.getElementById('loginEmailInput').value.trim().toLowerCase(),msg=document.getElementById('loginMsg');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.className='err';msg.textContent='Please enter a valid email address.';return;}
+  currentUserEmail=email;ownerCodeVerified=false;sessionStorage.removeItem('gpcy_owner_verified');localStorage.setItem('gpcy_session_email',currentUserEmail);
+  refreshHeader();closeModal('loginModal');showToast('Signed in successfully');
+}
+function logoutEmail(){currentUserEmail='';ownerCodeVerified=false;sessionStorage.removeItem('gpcy_owner_verified');localStorage.removeItem('gpcy_session_email');refreshHeader();closeModal('loginModal');showToast('Signed out');}
+
+function copyNumber(){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(GCASH_NUMBER).then(()=>showToast('GCash copied: 0991 520 0262')).catch(()=>{});}
+
+function scheduleRobloxLookup(){
+  clearTimeout(lookupTimer);
+  const username=document.getElementById('username').value.trim(),msg=document.getElementById('lookupMsg'),card=document.getElementById('robloxCard');
+  if(!username){msg.textContent='';card.classList.remove('show');return;}
+  if(!/^[A-Za-z0-9_]{3,20}$/.test(username)){msg.className='small';msg.textContent='Type 3–20 letters, numbers, or underscores...';card.classList.remove('show');return;}
+  msg.className='small';msg.textContent='Auto-detecting Roblox profile...';
+  lookupTimer=setTimeout(()=>lookupRobloxProfile(username),480);
+}
+
+async function lookupRobloxProfile(username){
+  const msg=document.getElementById('lookupMsg'),card=document.getElementById('robloxCard'),avatar=document.getElementById('robloxAvatar'),display=document.getElementById('robloxDisplay'),handle=document.getElementById('robloxHandle'),link=document.getElementById('robloxProfileLink');
+  try{
+    const res=await fetch('https://users.roblox.com/v1/usernames/users',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usernames:[username],excludeBannedUsers:false})});
+    const data=await res.json(),user=data?.data?.[0];
+    if(!user){msg.className='err';msg.textContent='No Roblox account found with that username.';card.classList.remove('show');return;}
+    let thumbUrl='https://www.roblox.com/headshot-thumbnail/image?userId='+user.id+'&width=150&height=150&format=png';
+    try{const tRes=await fetch(`https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${user.id}&size=150x150&format=Png&isCircular=false`);const tData=await tRes.json();if(tData?.data?.[0]?.imageUrl)thumbUrl=tData.data[0].imageUrl;}catch{}
+    verifiedRobloxUrl=`https://www.roblox.com/users/${user.id}/profile`;avatar.src=thumbUrl;display.textContent=user.displayName||user.name;handle.textContent=`@${user.name} • ID: ${user.id}`;link.href=verifiedRobloxUrl;
+    card.classList.add('show');msg.className='ok';msg.textContent='Roblox profile auto-detected!';
+  }catch{
+    verifiedRobloxUrl=`https://www.roblox.com/search/users?keyword=${encodeURIComponent(username)}`;
+    avatar.src='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="%231b1130"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="%23d8b4fe" font-family="sans-serif" font-size="22" font-weight="bold">R</text></svg>';
+    display.textContent=username;handle.textContent='Direct profile link';link.href=verifiedRobloxUrl;card.classList.add('show');msg.className='small';msg.textContent='Profile link ready below.';
+  }
+}
+
+function choose(pkg,price){
+  if(!currentUserEmail){showToast('Please log in with your email first.');openLoginModal();document.getElementById('loginMsg').className='err';document.getElementById('loginMsg').textContent='Please log in with your email before buying Robux.';return;}
+  selectedPackage=pkg;selectedPrice=price;currentReceiptDataUrl='';verifiedRobloxUrl='';copyNumber();
+  document.getElementById('summary').textContent=`${pkg} — ₱${price.toLocaleString('en-PH')} (Buyer: ${currentUserEmail})`;
+  document.getElementById('username').value='';document.getElementById('lookupMsg').textContent='';document.getElementById('robloxCard').classList.remove('show');
+  document.getElementById('receiptFile').value='';document.getElementById('receiptPreview').style.display='none';document.getElementById('agreeCheck').checked=false;document.getElementById('buyStatus').textContent='';
+  openModal('buyModal');
+}
+
+function previewReceipt(e){
+  const file=e.target.files[0],img=document.getElementById('receiptPreview');
+  if(!file){img.style.display='none';currentReceiptDataUrl='';return;}
+  const reader=new FileReader();
+  reader.onload=ev=>{const temp=new Image();temp.onload=()=>{const maxW=700,scale=Math.min(1,maxW/temp.width),canvas=document.createElement('canvas');canvas.width=Math.round(temp.width*scale);canvas.height=Math.round(temp.height*scale);canvas.getContext('2d').drawImage(temp,0,0,canvas.width,canvas.height);currentReceiptDataUrl=canvas.toDataURL('image/jpeg',0.72);img.src=currentReceiptDataUrl;img.style.display='block';};temp.src=ev.target.result;};
+  reader.readAsDataURL(file);
+}
+
+function confirmPurchase(){
+  const status=document.getElementById('buyStatus');
+  if(!currentUserEmail){closeModal('buyModal');openLoginModal();return;}
+  const username=document.getElementById('username').value.trim(),agreed=document.getElementById('agreeCheck').checked;
+  if(!/^[A-Za-z0-9_]{3,20}$/.test(username)){status.className='err';status.textContent='Enter a valid Roblox username (3–20 chars).';return;}
+  if(!agreed){status.className='err';status.textContent='Please check the payment & receipt agreement box.';return;}
+  const list=getAgreements(),orderId='AGR-'+Date.now().toString(36).toUpperCase();
+  const newOrder={id:orderId,createdAt:new Date().toLocaleString('en-US'),buyerEmail:currentUserEmail,username,profileUrl:verifiedRobloxUrl||`https://www.roblox.com/search/users?keyword=${encodeURIComponent(username)}`,packageName:selectedPackage,pricePhp:selectedPrice,status:'PENDING',receiptImg:currentReceiptDataUrl};
+  list.unshift(newOrder);
+  let saved=saveJson('gpcy_buyer_agreements',list);
+  if(!saved){newOrder.receiptImg='';saved=saveJson('gpcy_buyer_agreements',list);}
+  if(!saved){status.className='err';status.textContent='Storage full. Clear old browser data.';return;}
+  copyNumber();closeModal('buyModal');
+  document.getElementById('submittedDetails').textContent=`Thank you for your ordering! Order ${orderId} (${selectedPackage} — ₱${selectedPrice.toLocaleString('en-PH')}) might be wait for asking owner to verify your payment.`;
+  openModal('submittedModal');
+}
+
+function openAgreementsModal(){
+  if(currentUserEmail!==OWNER_AGREEMENT_EMAIL.toLowerCase()){document.getElementById('agreementGate').style.display='block';document.getElementById('declineNoticeBox').style.display='none';document.getElementById('agreementList').innerHTML='';openModal('agreementModal');return;}
+  if(!ownerCodeVerified){document.getElementById('verifyCodeInput').value='';document.getElementById('verifyMsg').textContent='';openModal('ownerVerifyModal');return;}
+  renderAgreements();openModal('agreementModal');
+}
+function verifyOwnerCode(){
+  const input=document.getElementById('verifyCodeInput').value.trim(),msg=document.getElementById('verifyMsg');
+  if(input!==ANTI_OPEN_CODE){msg.textContent='Incorrect anti-open code.';return;}
+  ownerCodeVerified=true;sessionStorage.setItem('gpcy_owner_verified','1');refreshHeader();closeModal('ownerVerifyModal');renderAgreements();openModal('agreementModal');showToast('Owner agreements unlocked');
+}
+function decideAgreement(id,decision){
+  let list=getAgreements();const target=list.find(r=>r.id===id);if(!target)return;
+  if(decision==='DECLINED'){
+    const fullMsg=buildDeclineMessage(target),mailtoUrl=`mailto:${encodeURIComponent(target.buyerEmail)}?subject=${encodeURIComponent(`GPCy Store — Order ${target.id} Declined & Refund Notice`)}&body=${encodeURIComponent(fullMsg)}`;
+    list=list.filter(r=>r.id!==id);saveJson('gpcy_buyer_agreements',list);renderAgreements();
+    const box=document.getElementById('declineNoticeBox');box.style.display='block';
+    box.innerHTML=`<div class="agreement-card" style="border-color:var(--danger)"><div class="err" style="margin:0">Order ${id} declined and removed. Refund email prepared for ${target.buyerEmail}</div><div class="small" style="margin-top:8px;white-space:pre-line;background:#09050f;padding:10px;border-radius:10px;border:1px solid var(--line)">${fullMsg}</div><a class="btn mail" style="margin-top:10px" href="${mailtoUrl}">Open Email Notice to Buyer</a></div>`;
+    window.location.href=mailtoUrl;showToast('Order declined & removed');
+  }else{target.status='AGREED';saveJson('gpcy_buyer_agreements',list);renderAgreements();showToast('Approved! Copy username to complete trade.');}
+}
+function copyAndCompleteOrder(id){
+  let list=getAgreements();const target=list.find(r=>r.id===id);if(!target)return;
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(target.username).catch(()=>{});
+  const trades=getSuccessTrades();trades.unshift({id:target.id,username:target.username,packageName:target.packageName,pricePhp:target.pricePhp,completedAt:new Date().toLocaleString('en-US')});
+  saveJson('gpcy_success_trades',trades);list=list.filter(r=>r.id!==id);saveJson('gpcy_buyer_agreements',list);
+  renderSuccessTrades();renderAgreements();showToast(`Copied @${target.username} & added to Successful Trades!`);
+}
+function renderAgreements(){
+  document.getElementById('agreementGate').style.display='none';
+  const list=getAgreements(),container=document.getElementById('agreementList');
+  if(!list.length){container.innerHTML='<p class="warning">No pending buyer payment agreements.</p>';return;}
+  container.innerHTML=list.map(r=>{
+    if(r.status==='AGREED') return `<div class="agreement-card approved-box"><div><strong>${r.id}</strong><span class="status-pill st-agreed">APPROVED</span></div><div class="small">Package: ${r.packageName} — ₱${r.pricePhp.toLocaleString('en-PH')}</div><div class="username-reveal">${r.username}</div><div class="actions" style="margin-top:8px"><button class="btn copy-user" type="button" onclick="copyAndCompleteOrder('${r.id}')">Copy Username & Add to Successful Trades</button><button class="btn decline" type="button" onclick="decideAgreement('${r.id}','DECLINED')">Decline & Remove</button></div></div>`;
+    return `<div class="agreement-card"><div><strong>${r.id}</strong><span class="status-pill st-pending">PENDING</span></div><div class="small">Buyer Email: ${r.buyerEmail} | Roblox: <a class="roblox-link" href="${r.profileUrl}" target="_blank" rel="noopener">${r.username} ↗</a></div><div class="small">Package: ${r.packageName} — ₱${r.pricePhp.toLocaleString('en-PH')} (${r.createdAt})</div>${r.receiptImg?`<img src="${r.receiptImg}" alt="Receipt">`:'<div class="small">No receipt image attached</div>'}<div class="actions" style="margin-top:10px"><button class="btn agree" type="button" onclick="decideAgreement('${r.id}','AGREED')">Agree</button><button class="btn decline" type="button" onclick="decideAgreement('${r.id}','DECLINED')">Decline & Remove</button></div></div>`;
+  }).join('');
+}
+
+document.querySelectorAll('.modal').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show');});});
+initSettings();renderSuccessTrades();renderVouchGrid();refreshHeader();
+</script>
+</body>
+</html>
